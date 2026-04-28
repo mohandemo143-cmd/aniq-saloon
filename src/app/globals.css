@@ -1,26 +1,238 @@
 @import "tailwindcss";
 
+/* =========================
+   THEME TOKENS
+========================= */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: 0 0% 100%;
+  --foreground: 0 0% 0%;
+
+  --primary: 0 0% 0%;
+  --primary-foreground: 0 0% 100%;
+
+  --border: 0 0% 90%;
+  --muted: 0 0% 40%;
+
+  --secondary: 0 0% 96%;
+  --accent: 0 0% 96%;
+
+  --radius: 1rem;
 }
 
+/* Tailwind theme mapping */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-border: hsl(var(--border));
+  --color-muted: hsl(var(--muted));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-accent: hsl(var(--accent));
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Playfair Display', serif;
 }
 
+/* Dark mode */
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+
+    --border: #262626;
+    --muted: #9ca3af;
   }
 }
 
+/* =========================
+   BASE STYLES
+========================= */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-background text-foreground antialiased;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-feature-settings: 'ss01', 'cv11';
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', serif;
+  letter-spacing: -0.02em;
+}
+/* =========================
+   LAYOUT UTILITIES
+========================= */
+.container-custom {
+  @apply max-w-7xl mx-auto px-5 sm:px-8;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.nav-link {
+  @apply text-[12px] uppercase tracking-[0.22em] font-medium text-gray-700 hover:text-black transition;
+}
+
+.nav-active {
+  @apply text-black;
+}
+
+/* Smooth underline animation */
+.nav-underline {
+  @apply relative inline-block after:content-[''] after:absolute after:left-0 after:-bottom-1 after:h-[1.5px] after:w-full after:scale-x-0 after:origin-right after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100 hover:after:origin-left;
+}
+
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.3s ease;
+}
+
+.nav-underline:hover::after {
+  width: 100%;
+}
+
+/* =========================
+   BUTTON SYSTEM (Simplified from CVA)
+========================= */
+.btn {
+  @apply inline-flex items-center justify-center font-semibold transition-all duration-200;
+}
+
+.btn-pill {
+  @apply rounded-full px-7 h-12 text-sm border;
+}
+
+.btn-pill-lg {
+  @apply rounded-full px-10 h-14 text-base border;
+}
+
+/* Primary (black) */
+.btn-primary {
+  @apply bg-black text-white border-black hover:bg-white hover:text-black;
+}
+
+/* Light (white) */
+.btn-light {
+  @apply bg-white text-black border-black hover:bg-black hover:text-white;
+}
+
+/* Ghost */
+.btn-ghost {
+  @apply bg-transparent text-black border-black hover:bg-black hover:text-white;
+}
+
+/* =========================
+   MOBILE MENU
+========================= */
+.mobile-menu {
+  @apply fixed inset-0 top-20 bg-black text-white transition-all duration-300;
+}
+
+/* =========================
+   HERO SECTION HELPERS
+========================= */
+.hero-overlay {
+  @apply absolute inset-0 bg-black/60;
+}
+
+.hero-center {
+  @apply relative text-center text-white max-w-2xl mx-auto;
+}
+
+/* =========================
+   STATS SECTION
+========================= */
+.stats-number {
+  @apply text-4xl md:text-5xl font-semibold tracking-wide;
+}
+
+.stats-label {
+  @apply text-sm text-gray-400 tracking-wider uppercase;
+}
+/* =========================
+   REVEAL ANIMATION
+========================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.7s ease;
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================
+   HERO ANIMATIONS
+========================= */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.8s ease forwards;
+}
+
+.animate-fade-in {
+  animation: fadeUp 0.6s ease forwards;
+}
+
+/* =========================
+   BOUNCE (SCROLL ICON)
+========================= */
+@keyframes softBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+.animate-soft-bounce {
+  animation: softBounce 2s infinite;
+}
+
+/* =========================
+   BUTTON SHIMMER
+========================= */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,0.3),
+    transparent
+  );
+  transform: translateX(-100%);
+}
+
+.btn-shimmer:hover::after {
+  transform: translateX(100%);
+  transition: 0.6s;
+}
+
+/* =========================
+   HAIRLINE DIVIDER
+========================= */
+.hairline {
+  @apply h-px w-full bg-foreground/15;
 }
